@@ -953,3 +953,53 @@ button:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* MY INTENTIONS + FINAL LOVE CONFESSION */
+.intentions-card {
+  margin-top: 28px;
+}
+
+.intentions-heading {
+  margin: 4px 0 20px;
+  color: #ffe4f7;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(35px, 8vw, 48px);
+  font-weight: 400;
+  text-shadow: 0 0 20px #ff8bd8a0;
+}
+
+.big-love-confession {
+  width: min(100%, 560px);
+  margin: 35px auto 25px;
+  padding: 25px 14px;
+  border: 1px solid #ff9ed66b;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff7ac51c, #a77aff20);
+  color: #ffd7ec;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(34px, 8vw, 62px);
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 0 12px #ff8fc5, 0 0 28px #f04b9c, 0 0 48px #a77aff;
+  box-shadow: 0 0 35px #e85bb52b, inset 0 0 25px #ffffff08;
+  animation: bigLoveGlow 2.2s ease-in-out infinite alternate;
+}
+
+.big-love-confession span {
+  display: block;
+  color: #ff9bc9;
+  font-size: 1.12em;
+}
+
+@keyframes bigLoveGlow {
+  from { transform: scale(1); filter: brightness(.92); }
+  to { transform: scale(1.025); filter: brightness(1.2); }
+}
+
+@media (max-width: 480px) {
+  .big-love-confession {
+    padding: 22px 12px;
+    font-size: clamp(32px, 9vw, 45px);
+  }
+}
