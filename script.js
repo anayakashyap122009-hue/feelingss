@@ -527,6 +527,9 @@ document.addEventListener("DOMContentLoaded", () => {
     heartPhotoMosaic.dataset.ready = "true";
   }
 
+  // Build the 50-photo heart before the final-page slideshow starts.
+  buildHeartPhotoMosaic();
+
   function renderFilmFrame() {
     if (!memoryFilmImage) return;
     memoryFilmImage.classList.add("film-changing");
