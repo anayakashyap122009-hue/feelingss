@@ -498,14 +498,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildHeartPhotoMosaic() {
     if (!heartPhotoMosaic || heartPhotoMosaic.dataset.ready === "true") return;
     const heartRows = [
-      [2, 3, 6, 7],
-      [1, 2, 3, 5, 6, 7],
-      [0, 1, 2, 3, 4, 5, 6, 7, 8],
-      [0, 1, 2, 3, 4, 5, 6, 7, 8],
-      [1, 2, 3, 4, 5, 6, 7],
-      [2, 3, 4, 5, 6],
-      [3, 4, 5],
-      [4]
+      [1, 2, 3, 6, 7, 8],
+      [0, 1, 2, 3, 6, 7, 8, 9],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [1, 2, 3, 4, 5, 6, 7, 8],
+      [2, 3, 4, 5, 6, 7],
+      [4, 5]
     ];
     let tileIndex = 0;
     heartRows.forEach((columns, row) => {
@@ -513,7 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const tile = document.createElement("span");
         tile.className = "heart-photo-tile";
         const photo = document.createElement("img");
-        photo.src = photoFiles[tileIndex % photoFiles.length];
+        photo.src = photoFiles[tileIndex % photoFiles.length];\n        photo.dataset.tileIndex = String(tileIndex);
         photo.alt = "";
         photo.loading = "eager";
         tile.style.gridRow = String(row + 1);
@@ -531,6 +530,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!memoryFilmImage) return;
     memoryFilmImage.classList.add("film-changing");
     const nextSrc = photoFiles[filmIndex];
+    if (heartPhotoMosaic) {
+      heartPhotoMosaic.querySelectorAll(".heart-photo-tile img").forEach((tileImage) => {
+        const tileIndex = Number(tileImage.dataset.tileIndex || 0);
+        tileImage.src = photoFiles[(filmIndex + tileIndex) % photoFiles.length];
+      });
+    }
     const preload = new Image();
     preload.onload = () => {
       memoryFilmImage.src = nextSrc;
