@@ -1165,33 +1165,32 @@ button:focus-visible {
 .memory-film-frame img.film-changing { opacity: .25; transform: scale(1.035); }
 .heart-photo-mosaic {
   position: absolute;
-  z-index: 4;
+  z-index: 8;
   left: 50%;
   top: 50%;
-  width: min(78%, 390px);
+  width: min(88%, 455px);
   aspect-ratio: 9 / 8;
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  gap: clamp(2px, .65vw, 5px);
-  transform: translate(-50%, -50%) scale(.72);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: clamp(2px, .55vw, 5px);
+  transform: translate(-50%, -50%) scale(.58);
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 18px #ff9ed9a8);
+  filter: drop-shadow(0 0 22px #ff9ed9cc) drop-shadow(0 0 42px #c99bff88);
   animation: dreamyHeartAppear 5.6s ease-in-out infinite;
 }
 .heart-photo-tile {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid #ffe5f5cc;
-  border-radius: 5px;
+  border: 1.5px solid #fff0fa;
+  border-radius: 7px;
   background: #f7b6e8;
-  box-shadow: 0 0 9px #f69bdc88;
+  box-shadow: 0 0 12px #f69bdcaa;
   opacity: 0;
-  transform: scale(.35) rotate(-12deg);
+  transform: scale(.25) rotate(-14deg);
   animation: heartTileBloom 5.6s ease-in-out infinite;
-  animation-delay: var(--tile-delay);
 }
 .heart-photo-tile img {
   display: block;
@@ -1200,14 +1199,14 @@ button:focus-visible {
   object-fit: cover;
 }
 @keyframes dreamyHeartAppear {
-  0%, 8% { opacity: 0; transform: translate(-50%, -50%) scale(.58); }
-  28%, 67% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  91%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.72); }
+  0%, 7% { opacity: 0; transform: translate(-50%, -50%) scale(.58); }
+  25%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  92%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.72); }
 }
 @keyframes heartTileBloom {
-  0%, 9% { opacity: 0; transform: scale(.35) rotate(-12deg); }
-  30%, 67% { opacity: .96; transform: scale(1) rotate(0); }
-  91%, 100% { opacity: 0; transform: scale(.5) rotate(10deg); }
+  0%, 8% { opacity: 0; transform: scale(.25) rotate(-14deg); }
+  27%, 70% { opacity: 1; transform: scale(1) rotate(0); }
+  92%, 100% { opacity: 0; transform: scale(.5) rotate(10deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .heart-photo-mosaic, .heart-photo-tile { animation: none; }
