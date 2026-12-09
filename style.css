@@ -1003,3 +1003,60 @@ button:focus-visible {
     font-size: clamp(32px, 9vw, 45px);
   }
 }
+
+
+/* EXTRA LOVE LETTER COLLECTION */
+.long-letter-wall {
+  width: min(100%, 760px);
+  margin: 46px auto 18px;
+  padding: 28px 0 8px;
+  border-top: 1px solid #f0b4e638;
+}
+.long-letter-wall > .script-title {
+  margin: 8px auto 12px;
+  font-size: clamp(39px, 8vw, 58px);
+}
+.long-letter-intro {
+  width: min(92%, 570px);
+  margin: 0 auto 28px;
+  color: #e6d4ef;
+  font-size: 12px;
+  line-height: 2;
+}
+.long-letter-card {
+  position: relative;
+  width: min(94%, 620px);
+  margin: 17px auto;
+  padding: 23px 22px;
+  text-align: left;
+  border: 1px solid #edb7e33b;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #ffffff10, #b46ac01a);
+  box-shadow: 0 12px 35px #00000030, inset 0 0 25px #f5a8ec08;
+  backdrop-filter: blur(12px);
+}
+.long-letter-number {
+  margin-bottom: 9px;
+  color: #e9a8d7;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.long-letter-card h3 {
+  margin: 0 0 12px;
+  color: #ffd6f0;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(27px, 6vw, 35px);
+  font-weight: 400;
+  text-shadow: 0 0 14px #ec80d766;
+}
+.long-letter-card p {
+  color: #e9d9f0;
+  font-size: 12px;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .long-letter-wall { margin-top: 35px; }
+  .long-letter-card { padding: 19px 17px; }
+  .long-letter-card p { font-size: 11px; line-height: 2; }
+}
