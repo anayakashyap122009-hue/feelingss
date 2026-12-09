@@ -512,7 +512,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const tile = document.createElement("span");
         tile.className = "heart-photo-tile";
         const photo = document.createElement("img");
-        photo.src = photoFiles[tileIndex % photoFiles.length];\n        photo.dataset.tileIndex = String(tileIndex);
+        photo.src = photoFiles[tileIndex % photoFiles.length];
+        photo.dataset.tileIndex = String(tileIndex);
         photo.alt = "";
         photo.loading = "eager";
         tile.style.gridRow = String(row + 1);
