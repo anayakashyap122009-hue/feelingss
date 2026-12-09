@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091f">
+  <meta name="description" content="A little universe made with love, for Lakshita.">
+  <title>R ♡ L — A Universe of Us</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <canvas id="universe"></canvas>
+  <div class="ambient-glow"></div>
+  <div class="noise"></div>
+
+  <div class="music-indicator" id="musicIndicator">
+    <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+    <span id="musicStatus">MUSIC ON</span>
+  </div>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle music">♫</button>
+
+  <!-- INTRO -->
+  <section class="screen intro active" id="introScreen">
+    <div class="intro-orbit orbit-one"></div>
+    <div class="intro-orbit orbit-two"></div>
+
+    <div class="intro-content">
+      <div class="tiny-stars">✦　·　˚　✧　·　˚　✦</div>
+
+      <p class="eyebrow">A LITTLE UNIVERSE MADE FOR YOU</p>
+
+      <h1 class="main-logo">R <span>♡</span> L</h1>
+
+      <p class="intro-subtitle">Two hearts. One beautiful universe.</p>
+
+      <div class="intro-heart">💗</div>
+
+      <p class="intro-message">
+        Somewhere in this endless universe,<br>
+        there will always be a place for you.
+      </p>
+
+      <button class="enter-button" id="enterButton">
+        <span>ENTER OUR UNIVERSE</span>
+        <span>✧</span>
+      </button>
+
+      <p class="bottom-hint">MADE WITH LOVE · JUST FOR LAKSHITA</p>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="mainExperience" class="hidden">
+
+    <header class="topbar">
+      <div class="brand">R <span>♡</span> L</div>
+      <div class="chapter-label" id="chapterLabel">OUR UNIVERSE</div>
+      <div class="topbar-star">✦</div>
+    </header>
+
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter active" id="chapter1">
+      <div class="scene scene-universe">
+
+        <div class="planet planet-one"></div>
+        <div class="planet planet-two"></div>
+        <div class="planet planet-three"></div>
+
+        <div class="floating-heart heart-one">💗</div>
+        <div class="floating-heart heart-two">♡</div>
+        <div class="floating-heart heart-three">💗</div>
+
+        <div class="chapter-content">
+          <p class="eyebrow">CHAPTER 01 · OUR LITTLE WORLD</p>
+
+          <h2 class="script-title">
+            Welcome to<br>our universe.
+          </h2>
+
+          <p class="description">
+            Out of all the stars, galaxies and endless possibilities
+            in this universe, I'm glad that our paths crossed.
+            I don't know what the universe had planned,
+            but meeting you became one of my favourite parts
+            of this little life.
+          </p>
+
+          <div class="orbit-heart" id="orbitHeart">
+            <div class="heart-core">💗</div>
+            <div class="heart-ring ring-a"></div>
+            <div class="heart-ring ring-b"></div>
+          </div>
+
+          <p class="tap-hint">✧ TAP THE HEART ✧</p>
+          <p class="heart-message" id="heartMessage">
+            You are my favourite little universe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter" id="chapter2">
+      <div class="scene scene-feelings">
+
+        <p class="eyebrow">CHAPTER 02 · THINGS I FEEL</p>
+
+        <h2 class="script-title">If only you could<br>see through my eyes...</h2>
+
+        <p class="description">
+          My babby, my betu, my cutuu, my sweetheart,
+          sometimes words aren't enough to explain how much
+          someone means to you. And that's exactly how I feel
+          about you. You're not just someone I love.
+          You're someone whose little things can make my
+          entire day feel different.
+        </p>
+
+        <div class="feeling-cloud" id="feelingCloud">
+          <span class="feeling f1">MY JAAN 💗</span>
+          <span class="feeling f2">MY HAPPINESS</span>
+          <span class="feeling f3">MY CUTUU</span>
+          <span class="feeling f4">MY FAVOURITE</span>
+          <span class="feeling f5">MY BABBY</span>
+          <span class="feeling f6">MY PERSON</span>
+          <span class="feeling f7">MY SWEETHEART</span>
+          <span class="feeling f8">MY PENGUIN</span>
+        </div>
+
+        <div class="soft-note">
+          <span>♡</span>
+          <p>Some people become a feeling you never want to lose.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter" id="chapter3">
+      <div class="scene scene-memories">
+
+        <p class="eyebrow">CHAPTER 03 · OUR LITTLE MEMORIES</p>
+        <h2 class="script-title">50 pieces of<br>my favourite story.</h2>
+
+        <p class="description">
+          Every picture holds a little piece of a moment.
+          Some might make us smile, some might make us remember
+          how everything started, but every single one has
+          a place in this little universe.
+        </p>
+
+        <div class="memory-count">
+          <span id="photoCounter">01 / 50</span>
+          <span>MEMORIES MADE OF LOVE</span>
+        </div>
+
+        <div class="gallery-stage" id="galleryStage">
+          <button class="gallery-arrow previous" id="photoPrev" aria-label="Previous photo">‹</button>
+          <div class="photo-card" id="photoCard">
+            <div class="photo-frame">
+              <img id="memoryImage" src="photo1.jpg" alt="Our memory">
+            </div>
+            <div class="photo-caption" id="photoCaption">
+              A little moment, a forever feeling. 💗
+            </div>
+          </div>
+          <button class="gallery-arrow next" id="photoNext" aria-label="Next photo">›</button>
+        </div>
+
+        <div class="gallery-dots" id="galleryDots"></div>
+
+        <p class="gallery-hint">SWIPE OR USE THE ARROWS TO EXPLORE</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter" id="chapter4">
+      <div class="scene scene-promise">
+
+        <p class="eyebrow">CHAPTER 04 · A NEW BEGINNING</p>
+
+        <h2 class="script-title">
+          Not a perfect story.<br>
+          A real one.
+        </h2>
+
+        <div class="promise-card">
+          <div class="promise-symbol">♡</div>
+
+          <p>
+            My love, I know that sometimes my anger has spoken
+            louder than my love, and I know that some moments
+            could have been handled with more patience,
+            understanding and kindness.
+          </p>
+
+          <p>
+            I'm not here to pretend that mistakes never happened.
+            I want to learn from them. I want to become someone
+            who listens before reacting, understands before
+            assuming, and chooses softness even during difficult
+            moments.
+          </p>
+
+          <p>
+            I don't want to force anything or rush your feelings.
+            I want my actions to show you that I can grow,
+            that I can be patient, and that loving you also means
+            respecting your heart.
+          </p>
+
+          <p>
+            We don't have to recreate the past.
+            We can create something beautiful from here,
+            one honest day at a time. 💗
+          </p>
+
+          <div class="promise-signature">— Your Rishuuu</div>
+        </div>
+
+        <div class="floating-petals">✿　✧　♡　✿　˚　✧</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter final-chapter" id="chapter5">
+      <div class="final-scene">
+
+        <div class="final-stars"></div>
+
+        <p class="eyebrow">A LITTLE SURPRISE · JUST FOR YOU</p>
+
+        <div class="final-heart" id="finalHeart">
+          <div class="final-heart-glow"></div>
+          <span>💗</span>
+        </div>
+
+        <h2 class="script-title final-title">
+          There's something<br>I've been wanting to say...
+        </h2>
+
+        <p class="description final-description">
+          My babbygurl, are you ready?
+        </p>
+
+        <button class="confession-button" id="confessionButton">
+          OPEN MY HEART 💗
+        </button>
+
+        <div class="confession hidden" id="confession">
+          <p class="eyebrow">FROM YOUR RISHUU · WITH ALL MY HEART</p>
+
+          <h2 class="script-title">My dearest Lakshita...</h2>
+
+          <div class="confession-letter">
+            <p>
+              My babbyjaann, my betuuu, my cutuu sweetheart,
+              if there is one thing I want you to know, it's that
+              you have a very special place in my heart.
+              And no matter how beautifully or imperfectly
+              I express it, my feelings for you are something
+              I genuinely cherish. 💗
+            </p>
+
+            <p>
+              I know a fresh beginning isn't built by beautiful
+              promises alone. It is built by little efforts,
+              by patience, by understanding, by listening,
+              and by choosing to treat each other with care.
+              I want to put those things into practice.
+            </p>
+
+            <p>
+              I don't expect you to feel everything all at once.
+              I don't want you to pretend or hide what you feel.
+              I want you to be comfortable being yourself with me.
+              Your happiness matters, your feelings matter,
+              and your peace matters.
+            </p>
+
+            <p>
+              I still want to make you smile at random moments,
+              send you silly messages, adore your little habits,
+              call you my penguin, my wifey, my jaan,
+              and make beautiful memories with you.
+            </p>
+
+            <p>
+              So here's to a new chapter, my love.
+              Not a promise that everything will always be perfect,
+              but a promise that I will keep working on myself
+              and keep learning how to love more gently.
+            </p>
+
+            <p class="last-lines">
+              I loveeeee youuu, my Lakshita. 💗<br>
+              Today, tomorrow, and in all the little moments
+              that make life beautiful.
+            </p>
+
+            <div class="letter-signature">
+              Forever your Rishuuu ♡
+            </div>
+          </div>
+
+          <div class="final-monogram">R <span>♡</span> L</div>
+          <p class="final-footer">A NEW CHAPTER. A LITTLE MORE LOVE. 💗</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="chapter-navigation" id="chapterNavigation">
+      <button id="backButton" class="nav-button" disabled>← BACK</button>
+      <div class="chapter-dots" id="chapterDots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button id="nextButton" class="nav-button">NEXT →</button>
+    </nav>
+
+    <footer class="site-footer">
+      MADE WITH LOVE BY RISHABH · FOR LAKSHITA 💗
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
