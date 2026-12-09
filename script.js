@@ -493,6 +493,40 @@ document.addEventListener("DOMContentLoaded", () => {
   let filmTimer = null;
   const FILM_INTERVAL = 800;
 
+  // Dreamy heart made from the same uploaded photos.
+  const heartPhotoMosaic = document.getElementById("heartPhotoMosaic");
+  function buildHeartPhotoMosaic() {
+    if (!heartPhotoMosaic || heartPhotoMosaic.dataset.ready === "true") return;
+    const heartRows = [
+      [2, 3, 5, 6],
+      [1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      [1, 2, 3, 4, 5, 6, 7],
+      [2, 3, 4, 5, 6],
+      [3, 4, 5],
+      [4]
+    ];
+    let tileIndex = 0;
+    heartRows.forEach((columns, row) => {
+      columns.forEach((column) => {
+        const tile = document.createElement("span");
+        tile.className = "heart-photo-tile";
+        const photo = document.createElement("img");
+        photo.src = photoFiles[tileIndex % photoFiles.length];
+        photo.alt = "";
+        photo.loading = "eager";
+        tile.style.gridRow = String(row + 1);
+        tile.style.gridColumn = String(column + 1);
+        tile.style.setProperty("--tile-delay", `${(tileIndex % 15) * 55}ms`);
+        tile.appendChild(photo);
+        heartPhotoMosaic.appendChild(tile);
+        tileIndex++;
+      });
+    });
+    heartPhotoMosaic.dataset.ready = "true";
+  }
+
   function renderFilmFrame() {
     if (!memoryFilmImage) return;
     memoryFilmImage.classList.add("film-changing");
