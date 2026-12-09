@@ -498,8 +498,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildHeartPhotoMosaic() {
     if (!heartPhotoMosaic || heartPhotoMosaic.dataset.ready === "true") return;
     const heartRows = [
-      [2, 3, 5, 6],
-      [1, 2, 3, 4, 5, 6, 7],
+      [2, 3, 6, 7],
+      [1, 2, 3, 5, 6, 7],
       [0, 1, 2, 3, 4, 5, 6, 7, 8],
       [0, 1, 2, 3, 4, 5, 6, 7, 8],
       [1, 2, 3, 4, 5, 6, 7],
