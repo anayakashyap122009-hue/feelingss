@@ -164,7 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "MY FEELINGS",
     "OUR MEMORIES",
     "A NEW BEGINNING",
-    "MY CONFESSION"
+    "MY CONFESSION",
+    "MY LAKSHITA",
+    "50 LITTLE MEMORIES"
   ];
 
   // ==========================================
@@ -259,6 +261,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (index === 2) {
       updatePhoto();
+    }
+
+    if (index === 5) startDialogue();
+    else stopDialogue();
+
+    if (index === 6) {
+      renderFilmFrame();
+      startFilm();
+    } else {
+      pauseFilm();
     }
 
     window.scrollTo({
@@ -429,6 +441,111 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, 300);
   });
+
+
+  // ==========================================
+  // CHAPTER 6: HER PORTRAIT + MOVING DIALOGUE
+  // ==========================================
+  const herPortrait = document.getElementById("herPortrait");
+  const herDialogueText = document.getElementById("herDialogueText");
+  const herDialogueMessages = [
+    "Helloooo myyy babbyyy, youuu aree soo preciousss to meee. 💗",
+    "Myyy cutuuu Lakshitaaa, neverr forgett howw specialll youuu areee.",
+    "Yourrr smileee deserves a thousandd beautifulll reasonss to appearrr.",
+    "My penguinnn, I hopeee lifeee is alwaysss gentleee withh yourrr hearttt. 💗",
+    "I LOVEEE YOUUU SOO MUCHH, myyy sweetesttt girllll."
+  ];
+  let dialogueIndex = 0;
+  let dialogueTimer = null;
+
+  function showNextDialogue() {
+    if (!herDialogueText) return;
+    herDialogueText.classList.add("dialogue-out");
+    window.setTimeout(() => {
+      dialogueIndex = (dialogueIndex + 1) % herDialogueMessages.length;
+      herDialogueText.textContent = herDialogueMessages[dialogueIndex];
+      herDialogueText.classList.remove("dialogue-out");
+      herDialogueText.classList.add("dialogue-in");
+      window.setTimeout(() => herDialogueText.classList.remove("dialogue-in"), 550);
+    }, 260);
+  }
+
+  function startDialogue() {
+    if (dialogueTimer || !herDialogueText) return;
+    dialogueTimer = window.setInterval(showNextDialogue, 3200);
+  }
+
+  function stopDialogue() {
+    if (dialogueTimer) window.clearInterval(dialogueTimer);
+    dialogueTimer = null;
+  }
+
+  // ==========================================
+  // CHAPTER 7: 50-PHOTO VIDEO-STYLE REEL
+  // ==========================================
+  const memoryFilmImage = document.getElementById("memoryFilmImage");
+  const filmCounter = document.getElementById("filmCounter");
+  const filmProgress = document.getElementById("filmProgress");
+  const filmCaption = document.getElementById("filmCaption");
+  const filmPlayPause = document.getElementById("filmPlayPause");
+  const filmReplay = document.getElementById("filmReplay");
+  let filmIndex = 0;
+  let filmTimer = null;
+  const FILM_INTERVAL = 800;
+
+  function renderFilmFrame() {
+    if (!memoryFilmImage) return;
+    memoryFilmImage.classList.add("film-changing");
+    const nextSrc = photoFiles[filmIndex];
+    const preload = new Image();
+    preload.onload = () => {
+      memoryFilmImage.src = nextSrc;
+      memoryFilmImage.alt = `Lakshita memory ${filmIndex + 1} of 50`;
+      memoryFilmImage.classList.remove("film-changing");
+    };
+    preload.onerror = () => {
+      memoryFilmImage.src = nextSrc;
+      memoryFilmImage.classList.remove("film-changing");
+    };
+    preload.src = nextSrc;
+    filmCounter.textContent = `${String(filmIndex + 1).padStart(2, "0")} / ${TOTAL_PHOTOS}`;
+    filmProgress.style.width = `${((filmIndex + 1) / TOTAL_PHOTOS) * 100}%`;
+    filmCaption.textContent = captions[filmIndex] || "A little memory, made with love. 💗";
+  }
+
+  function advanceFilm() {
+    filmIndex = (filmIndex + 1) % TOTAL_PHOTOS;
+    renderFilmFrame();
+  }
+
+  function startFilm() {
+    if (filmTimer) return;
+    filmPlayPause.textContent = "Ⅱ PAUSE";
+    filmTimer = window.setInterval(advanceFilm, FILM_INTERVAL);
+  }
+
+  function pauseFilm() {
+    if (filmTimer) window.clearInterval(filmTimer);
+    filmTimer = null;
+    if (filmPlayPause) filmPlayPause.textContent = "▶ PLAY";
+  }
+
+  function replayFilm() {
+    pauseFilm();
+    filmIndex = 0;
+    renderFilmFrame();
+    startFilm();
+  }
+
+  filmPlayPause.addEventListener("click", () => {
+    if (filmTimer) pauseFilm();
+    else startFilm();
+  });
+  filmReplay.addEventListener("click", replayFilm);
+
+  // Preload the first portrait from the existing, unchanged photo collection.
+  if (herPortrait) herPortrait.src = photoFiles[0];
+  renderFilmFrame();
 
   // ==========================================
   // FLOATING HEART PARTICLES
