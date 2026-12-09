@@ -1275,3 +1275,76 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .moving-dialogue { animation: none; }
 }
+\n
+/* Final page: individual photos float together as a heart — no rectangular photo frame. */
+.floating-heart-gallery {
+  position: relative;
+  width: min(100%, 590px);
+  min-height: clamp(300px, 62vw, 520px);
+  margin: 12px auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  isolation: isolate;
+}
+.heart-photo-mosaic {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: min(88vw, 470px);
+  aspect-ratio: 10 / 7;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 7px);
+  transform: scale(.82);
+  opacity: 0;
+  filter: drop-shadow(0 0 20px #ff9ed9cc) drop-shadow(0 0 42px #c99bff88);
+  animation: dreamyHeartAppear 5.6s ease-in-out infinite;
+}
+.heart-photo-tile {
+  border: 1.5px solid #fff2fb;
+  border-radius: 9px;
+  box-shadow: 0 0 12px #f69bdcaa;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(.25) rotate(-12deg);
+  animation: heartTileBloom 5.6s ease-in-out infinite;
+  animation-delay: var(--tile-delay);
+}
+.heart-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.heart-gallery-signature {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: #ffe5f6;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px #f69bdc;
+  transform: translateX(-50%);
+}
+.film-hidden-image { display: none !important; }
+@keyframes dreamyHeartAppear {
+  0%, 7% { opacity: 0; transform: scale(.62) translateY(16px); }
+  25%, 70% { opacity: 1; transform: scale(1) translateY(0); }
+  92%, 100% { opacity: 0; transform: scale(.72) translateY(-8px); }
+}
+@keyframes heartTileBloom {
+  0%, 8% { opacity: 0; transform: translateY(18px) scale(.25) rotate(-12deg); }
+  27%, 70% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  92%, 100% { opacity: 0; transform: translateY(-10px) scale(.5) rotate(10deg); }
+}
+@media (max-width: 520px) {
+  .floating-heart-gallery { min-height: 300px; }
+  .heart-photo-mosaic { width: min(92vw, 390px); gap: 3px; }
+  .heart-photo-tile { border-radius: 5px; }
+}
