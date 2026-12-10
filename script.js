@@ -166,7 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "A NEW BEGINNING",
     "MY CONFESSION",
     "MY LAKSHITA",
-    "50 LITTLE MEMORIES"
+    "50 LITTLE MEMORIES",
+    "WE MADE IT THIS FAR",
+    "I'LL CHOOSE YOU"
   ];
 
   // ==========================================
@@ -759,7 +761,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentChapter === 2) {
         changePhoto(1);
       } else {
-        showChapter(Math.min(currentChapter + 1, 4));
+        showChapter(Math.min(currentChapter + 1, chapters.length - 1));
       }
     }
 
