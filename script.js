@@ -168,7 +168,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "MY LAKSHITA",
     "50 LITTLE MEMORIES",
     "WE MADE IT THIS FAR",
-    "I'LL CHOOSE YOU"
+    "I'LL CHOOSE YOU",
+    "MY WIFEY FOR ETERNITY",
+    "RISHABHHH LOVES LAKSHITAAA"
   ];
 
   // ==========================================
